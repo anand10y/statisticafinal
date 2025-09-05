@@ -75,7 +75,7 @@ def plot_stage_means(means_dict, title="Medii pe etape (selecție curentă)"):
     ax.set_xlabel("Etapă")
     return fig
 
-def plot_progress_by_class_class_mean(df, title="Progres mediu (diferența mediilor claselor) pe clasă"):
+def plot_progress_by_class_class_mean(df, title="Progres mediu pe clasă"):
     grouped = df.groupby("Clasa")[["Evaluare", "Simulare", "Bacalaureat"]].mean()
     grouped["Bac_minus_Eval"] = grouped["Bacalaureat"] - grouped["Evaluare"]
     grouped = grouped.sort_values("Bac_minus_Eval", ascending=False)
@@ -88,7 +88,7 @@ def plot_progress_by_class_class_mean(df, title="Progres mediu (diferența medii
     plt.tight_layout()
     return fig
 
-def plot_progress_by_proba_class_mean(df, title="Progres mediu (diferența mediilor claselor) pe probă"):
+def plot_progress_by_proba_class_mean(df, title="Progres mediu pe probă"):
     grouped = df.groupby("Proba")[["Evaluare", "Simulare", "Bacalaureat"]].mean()
     grouped["Bac_minus_Eval"] = grouped["Bacalaureat"] - grouped["Evaluare"]
     grouped = grouped.sort_values("Bac_minus_Eval", ascending=False)
@@ -185,7 +185,7 @@ def plot_scatter_by_group(df, group_col="Clasa", title="Distribuția notelor pe 
 # ------------------------
 # UI
 # ------------------------
-st.title("📊 Progres Bacalaureat – Analiză pe clase și probe (metoda mediei claselor)")
+st.title("📊 Progres Evaluare - Simulare - Bacalaureat – Analiză pe clase și probe")
 
 with st.sidebar:
     st.header("🔧 Setări / Încărcare date")
